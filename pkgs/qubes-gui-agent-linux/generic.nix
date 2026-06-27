@@ -7,6 +7,7 @@
   autoconf,
   automake,
   bash,
+  dbus,
   gnugrep,
   coreutils,
   libtool,
@@ -15,6 +16,7 @@
   git,
   gnused,
   libgbm,
+  libunistring,
   pam,
   patch,
   pipewire,
@@ -31,7 +33,8 @@
   util-linux,
   which,
   xen,
-  xfce,
+  xfce4-settings,
+  xfconf,
   xorg,
   zenity,
   version,
@@ -80,18 +83,22 @@ resholve.mkDerivation rec {
   buildInputs =
     [
       coreutils
+      dbus
       qubes-core-vchan-xen
       qubes-core-qubesdb
+      libunistring
       pam
       zenity
       python3Packages.xcffib
       systemd
-      xfce.xfconf
+      xfconf
       # xdg-user-dirs-update
     ]
     ++ (with xorg; [
       libXcomposite
+      libXcursor
       libXdamage
+      libXfixes
       xinit
       xrandr
       xprop
@@ -202,13 +209,14 @@ resholve.mkDerivation rec {
         "${qubes-core-agent-linux}/lib/qubes/init/functions"
         bash
         coreutils
+        dbus
         gnused
         qubes-core-qubesdb
         systemd
         util-linux
         which
-        xfce.xfce4-settings
-        xfce.xfconf
+        xfce4-settings
+        xfconf
         xorg.xprop
         xorg.xinit
         xorg.xsetroot
@@ -223,8 +231,8 @@ resholve.mkDerivation rec {
       };
       execer = [
         "cannot:${systemd}/bin/systemctl"
-        "cannot:${xfce.xfce4-settings}/bin/xfsettingsd"
-        "cannot:${xfce.xfconf}/bin/xfconf-query"
+        "cannot:${xfce4-settings}/bin/xfsettingsd"
+        "cannot:${xfconf}/bin/xfconf-query"
         # lies
         "cannot:bin/qubes-gui-runuser"
         "cannot:${util-linux}/bin/runuser"

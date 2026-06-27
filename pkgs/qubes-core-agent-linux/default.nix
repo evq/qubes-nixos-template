@@ -3,7 +3,7 @@
   enableNetworking ? false,
 }:
 callPackage ./generic.nix {
-  version = "4.2.45";
-  hash = "sha256-Eb7ueu1EVnVgudY98od4nsYjxi0jynsbwYXglL7tynA=";
+  version = "4.3.45";
+  hash = "sha256-cdqGWw/ock12VVUCbIFNDMV8NxNtHuW+9SzX6T6oZIk=";
   inherit enableNetworking;
 }
