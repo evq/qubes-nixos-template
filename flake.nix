@@ -96,6 +96,24 @@
       nixosConfig = nixosConfigurations.nixos;
     };
     iso = nixosConfigurations.iso.config.system.build.isoImage;
+    checks.x86_64-linux.rootfs-resize-integration =
+      assert lib.elem "multi-user.target" nixosConfigurations.nixos.config.systemd.services.qubes-rootfs-resize.wantedBy;
+        pkgs.runCommand "rootfs-resize-integration-check" {} ''
+          agent=${pkgs.qubes-core-agent-linux}
+          resize_rpc="$agent/etc/qubes-rpc/qubes.ResizeDisk"
+
+          test -x "$agent/lib/qubes/resize-rootfs"
+          test -x "$resize_rpc"
+          grep -Fq "$agent/lib/qubes/resize-rootfs" "$resize_rpc"
+          ! grep -Fq /usr/lib/qubes/resize-rootfs "$resize_rpc"
+
+          resize_if_needed="$agent/lib/qubes/init/resize-rootfs-if-needed.sh"
+          grep -Fq 'root_device_name=''${root_device##*/}' "$resize_if_needed"
+          grep -Fq '/sys/class/block/$root_device_name/start' "$resize_if_needed"
+          ! grep -Fq 'boot_data_size=$((203 * 2 * 1024))' "$resize_if_needed"
+          touch "$out"
+        '';
+
     packages.x86_64-linux = pkgs;
   };
 }
