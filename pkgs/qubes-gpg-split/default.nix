@@ -13,7 +13,7 @@ resholve.mkDerivation rec {
   src = fetchFromGitHub {
     owner = "QubesOS";
     repo = "qubes-app-linux-split-gpg";
-    rev = "v${version}";
+    tag = "v${version}";
     hash = "sha256-iM0SqA1Dy5yK3GRNaR/nxkMCifrNNBu5EaVVca42XZU=";
   };
 
