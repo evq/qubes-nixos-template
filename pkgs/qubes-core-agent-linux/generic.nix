@@ -45,13 +45,13 @@
   umount,
   util-linux,
   xdg-utils,
-  xorg,
   zenity,
   # FIXME networking optional
   networkmanager,
   tinyproxy,
   nftables,
   conntrack-tools,
+  libx11,
   enableNetworking ? false,
   version,
   hash,
@@ -110,7 +110,7 @@ in
         qubes-linux-utils
         shared-mime-info
         wrapGAppsNoGuiHook
-        xorg.libX11
+        libx11
       ]
       ++ (with python3Packages; [
         wrapPython
