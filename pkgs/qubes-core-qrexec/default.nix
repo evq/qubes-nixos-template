@@ -1,5 +1,5 @@
 {callPackage}:
 callPackage ./generic.nix {
-  version = "4.2.25";
-  hash = "sha256-+iS13bwyi/C79pgjwEaJUGFtb+Z2y47y720wpnVfE20=";
+  version = "4.3.14";
+  hash = "sha256-SVPDJTi61qp/l1mHXoNl+nOvSctEMK4wCJNdntZ4l+Q=";
 }
