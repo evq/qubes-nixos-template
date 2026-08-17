@@ -33,6 +33,8 @@
   xen,
   xfconf,
   xfce4-settings,
+  libxcursor,
+  libunistring,
   xorg,
   zenity,
   version,
@@ -88,6 +90,8 @@ resholve.mkDerivation rec {
       python3Packages.xcffib
       systemd
       xfconf
+      libxcursor
+      libunistring
       # xdg-user-dirs-update
     ]
     ++ (with xorg; [
