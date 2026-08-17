@@ -424,7 +424,11 @@ in
       };
     };
 
-    pythonPath = with python3Packages; [dbus-python pygobject3 pyxdg];
+    pythonPath = with python3Packages; [
+      dbus-python
+      pygobject3
+      pyxdg
+    ];
 
     dontWrapGApps = true;
 
