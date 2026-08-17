@@ -35,7 +35,14 @@
   xfce4-settings,
   libxcursor,
   libunistring,
-  xorg,
+  libXcomposite,
+  libXdamage,
+  xinit,
+  xrandr,
+  xprop,
+  xsetroot,
+  utilmacros,
+  xorgserver,
   zenity,
   version,
   hash,
@@ -72,13 +79,11 @@ resholve.mkDerivation rec {
       qubes-core-vchan-xen
       qubes-core-qubesdb
       xen
-    ]
-    ++ (with xorg; [
       libXdamage
       libXcomposite
       utilmacros
       xorgserver
-    ]);
+    ];
 
   buildInputs =
     [
@@ -93,15 +98,13 @@ resholve.mkDerivation rec {
       libxcursor
       libunistring
       # xdg-user-dirs-update
-    ]
-    ++ (with xorg; [
       libXcomposite
       libXdamage
       xinit
       xrandr
       xprop
       xsetroot
-    ]);
+    ];
 
   postPatch = ''
     rm -f pulse/pulsecore
@@ -136,9 +139,9 @@ resholve.mkDerivation rec {
     # these are nested within runuser calls, easier to just substituteInPlace
     # and pretend to resholve that runuser is not executing it's args
     substituteInPlace "$out/usr/bin/qubes-run-xorg" --replace ' /bin/sh' ' ${bash}/bin/sh'
-    substituteInPlace "$out/usr/bin/qubes-run-xorg" --replace '/usr/bin/xinit' '${xorg.xinit}/bin/xinit'
+    substituteInPlace "$out/usr/bin/qubes-run-xorg" --replace '/usr/bin/xinit' '${xinit}/bin/xinit'
     # skip the wrapper since it's just to determine which binary to call
-    substituteInPlace "$out/usr/bin/qubes-run-xorg" --replace '/usr/lib/qubes/qubes-xorg-wrapper' "${xorg.xorgserver}/bin/Xorg"
+    substituteInPlace "$out/usr/bin/qubes-run-xorg" --replace '/usr/lib/qubes/qubes-xorg-wrapper' "${xorgserver}/bin/Xorg"
 
     # config file template and rendered config relocation
     substituteInPlace "$out/usr/bin/qubes-run-xorg" --replace '/etc/X11/xorg-qubes.conf.template' "$out/etc/X11/xorg-qubes.conf.template"
@@ -159,9 +162,9 @@ resholve.mkDerivation rec {
 
     cat >> $out/etc/X11/xorg-qubes.conf.template <<EOF
     Section "Files"
-      ModulePath "${xorg.xorgserver}/lib/xorg/modules"
-      ModulePath "${xorg.xorgserver}/lib/xorg/modules/extensions"
-      ModulePath "${xorg.xorgserver}/lib/xorg/modules/drivers"
+      ModulePath "${xorgserver}/lib/xorg/modules"
+      ModulePath "${xorgserver}/lib/xorg/modules/extensions"
+      ModulePath "${xorgserver}/lib/xorg/modules/drivers"
       ModulePath "$out/lib/xorg/modules/drivers"
     EndSection
     EOF
@@ -214,9 +217,9 @@ resholve.mkDerivation rec {
         which
         xfce4-settings
         xfconf
-        xorg.xprop
-        xorg.xinit
-        xorg.xsetroot
+        xprop
+        xinit
+        xsetroot
       ];
       keep = {
         source = [
