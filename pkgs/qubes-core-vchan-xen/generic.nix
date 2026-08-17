@@ -29,11 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   env.CFLAGS = "-DHAVE_XC_DOMAIN_GETINFO_SINGLE";
 
-  meta = with lib; {
+  meta = {
     description = "Libraries required for the higher-level Qubes daemons and tools";
     homepage = "https://qubes-os.org";
-    license = licenses.gpl2Plus;
+    license = lib.licenses.gpl2Plus;
     maintainers = [];
-    platforms = platforms.linux;
+    platforms = lib.platforms.linux;
   };
 })
