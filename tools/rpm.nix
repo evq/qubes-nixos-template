@@ -6,7 +6,7 @@
   nixosConfig,
   qubesVersion,
 }: let
-  version = "4.0.6";
+  version = "4.1.0";
   rootImg = import "${nixpkgs}/nixos/lib/make-disk-image.nix" {
     inherit lib pkgs;
     config = nixosConfig.config;
@@ -31,7 +31,7 @@ in
     src = fetchFromGitHub {
       owner = "QubesOS";
       repo = "qubes-linux-template-builder";
-      rev = "v${version}";
+      rev = "R${version}";
       hash = "sha256-ABfhqyg9PypuKWYe6yhEr99hxf7qWsYCwRyToGhPKZA=";
     };
 
